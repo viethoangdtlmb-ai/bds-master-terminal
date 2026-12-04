@@ -2,40 +2,55 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#050507">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Asset Architect OS - Super App</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <nav class="sidebar">
+    <div class="app-container" id="appContainer">
+        <!-- Sidebar / Mobile Floating Bottom Dock -->
+        <nav class="sidebar" id="appSidebar" aria-label="Điều hướng ứng dụng">
             <div class="sidebar-header">
                 <div class="logo">
                     <i class="fa-solid fa-gem"></i>
                     <span>Asset Architect</span>
                 </div>
+                <button type="button" class="sidebar-collapse-btn" id="desktopSidebarToggle" title="Thu gọn thanh điều hướng" aria-label="Thu gọn thanh điều hướng">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
             </div>
-            
+
             <div class="nav-links">
-                <a href="#" class="nav-item active" data-target="app-report">
+                <button type="button" class="nav-item active" data-target="app-report" aria-current="page">
                     <i class="fa-solid fa-chart-line"></i>
-                    <span>Báo Cáo Master</span>
-                </a>
-                <a href="#" class="nav-item" data-target="app-kham-benh">
+                    <span class="label-full">Báo Cáo Master</span>
+                    <span class="label-short">Báo Cáo</span>
+                </button>
+                <button type="button" class="nav-item" data-target="app-kham-benh">
                     <i class="fa-solid fa-stethoscope"></i>
-                    <span>Khám Bệnh Tài Sản</span>
-                </a>
-                <a href="#" class="nav-item" data-target="app-tu-dien">
+                    <span class="label-full">Khám Bệnh Tài Sản</span>
+                    <span class="label-short">Khám TS</span>
+                </button>
+                <button type="button" class="nav-item" data-target="app-tu-dien">
                     <i class="fa-solid fa-book-atlas"></i>
-                    <span>Từ Điển Dự Án</span>
-                </a>
-                <a href="#" class="nav-item" data-target="app-calculator">
+                    <span class="label-full">Từ Điển Dự Án</span>
+                    <span class="label-short">Từ Điển</span>
+                </button>
+                <button type="button" class="nav-item" data-target="app-calculator">
                     <i class="fa-solid fa-calculator"></i>
-                    <span>Máy Tính Đầu Tư</span>
-                </a>
+                    <span class="label-full">Máy Tính Đầu Tư</span>
+                    <span class="label-short">Tính Vay</span>
+                </button>
+                <button type="button" class="dock-close-btn" id="mobileDockClose" title="Ẩn thanh điều hướng" aria-label="Ẩn thanh điều hướng">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
             </div>
 
             <div class="sidebar-footer">
@@ -49,17 +64,27 @@
             </div>
         </nav>
 
-        <!-- Main Content Area -->
+        <!-- Desktop Expand Button (visible when sidebar is collapsed) -->
+        <button type="button" class="desktop-expand-btn" id="desktopSidebarExpand" title="Mở thanh điều hướng" aria-label="Mở thanh điều hướng">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Mobile Floating Pill Trigger (visible when dock is auto-hidden) -->
+        <button type="button" class="mobile-dock-trigger" id="mobileDockTrigger" title="Chuyển ứng dụng" aria-label="Mở thanh chuyển ứng dụng" aria-expanded="false">
+            <i class="fa-solid fa-layer-group"></i>
+        </button>
+
+        <!-- Main Content Area (100% Fullscreen on Mobile) -->
         <main class="main-content">
-            <div class="iframe-container" style="height: 100%;">
+            <div class="iframe-container">
                 <div class="loading-overlay" id="loading-overlay">
                     <div class="spinner"></div>
                     <p>Đang tải hệ thống...</p>
                 </div>
-                <iframe id="app-report" class="app-frame active" src="./VIP_Report/BAO_CAO_MASTER.html" frameborder="0" allowfullscreen></iframe>
-                <iframe id="app-kham-benh" class="app-frame" data-src="./App_kham_benh_tai_san/index.html" frameborder="0" allowfullscreen></iframe>
-                <iframe id="app-tu-dien" class="app-frame" data-src="./Tu_Dien_Du_An/index.html" frameborder="0" allowfullscreen></iframe>
-                <iframe id="app-calculator" class="app-frame" data-src="./BDS_Calculator/index.html" frameborder="0" allowfullscreen></iframe>
+                <iframe id="app-report" class="app-frame active" src="./VIP_Report/BAO_CAO_MASTER.html" allowfullscreen></iframe>
+                <iframe id="app-kham-benh" class="app-frame" data-src="./App_kham_benh_tai_san/index.html" allowfullscreen></iframe>
+                <iframe id="app-tu-dien" class="app-frame" data-src="./Tu_Dien_Du_An/index.html" allowfullscreen></iframe>
+                <iframe id="app-calculator" class="app-frame" data-src="./BDS_Calculator/index.html" allowfullscreen></iframe>
             </div>
         </main>
     </div>
